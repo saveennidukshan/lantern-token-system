@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251d">
+  <title><%= title %> · Lantern Desk</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Lantern Desk home">
+        <span class="brand-mark">L</span>
+        <span><strong>Lantern Desk</strong><small>QR voucher management</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Overview</a>
+        <a href="/register" class="<%= currentPath.startsWith('/register') ? 'active' : '' %>">Issue QR</a>
+        <a href="/verify" class="<%= currentPath.startsWith('/verify') ? 'active' : '' %>">Verify & deliver</a>
+        <a href="/orders" class="<%= currentPath.startsWith('/orders') ? 'active' : '' %>">Records</a>
+      </nav>
+      <form class="logout-form" action="/logout" method="POST">
+        <span class="admin-user-label"><%= adminUser %></span>
+        <button type="submit" class="logout-button">Sign out</button>
+      </form>
+    </header>
+    <main class="page-content">

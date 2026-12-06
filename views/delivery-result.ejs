@@ -1,0 +1,27 @@
+<%- include('partials/header', { title }) %>
+<section class="narrow-page">
+  <div class="success-heading">
+    <% if (outcome === 'DELIVERED') { %>
+      <div class="success-check">✓</div>
+      <p class="eyebrow">DELIVERY SAVED</p>
+      <h1>Lantern marked as delivered</h1>
+      <p class="muted">This voucher is now redeemed. It cannot be used to collect another lantern.</p>
+    <% } else { %>
+      <div class="used-check">!</div>
+      <p class="eyebrow">VOUCHER ALREADY USED</p>
+      <h1>This lantern was already delivered</h1>
+      <p class="muted">No second delivery was recorded. This QR code can only be redeemed once.</p>
+    <% } %>
+  </div>
+  <section class="panel result-summary">
+    <div class="result-details">
+      <div><span>Voucher</span><strong>#<%= order.id %></strong></div>
+      <div><span>Lantern Owner</span><strong><%= order.owner_name %></strong></div>
+      <div><span>Mobile</span><strong><%= order.owner_mobile %></strong></div>
+      <div><span>Delivery status</span><strong><%= order.delivery_status === 'DELIVERED' ? 'Delivered' : 'Pending' %></strong></div>
+      <% if (order.delivered_at) { %><div><span>Delivered at</span><strong><%= order.delivered_at %></strong></div><% } %>
+    </div>
+  </section>
+  <div class="below-actions"><a class="button button-primary" href="/verify">Verify next QR</a><a class="text-link" href="/">Back to overview</a></div>
+</section>
+<%- include('partials/footer') %>

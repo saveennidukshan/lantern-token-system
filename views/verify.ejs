@@ -1,0 +1,59 @@
+<%- include('partials/header', { title }) %>
+<section class="narrow-page verify-page">
+  <div class="page-heading">
+    <p class="eyebrow">COLLECTION DESK</p>
+    <h1>Verify QR & deliver lantern</h1>
+    <p class="muted">Scan the customer's voucher or enter its code. The system checks that it is paid and has not already been redeemed.</p>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert alert-error" role="alert"><strong>Could not verify voucher</strong><p><%= error %></p></div>
+  <% } %>
+
+  <section class="panel scanner-panel">
+    <div class="section-heading scanner-title"><div><h2>Scan customer's QR</h2><p class="muted">Allow camera access when your browser asks.</p></div><span class="camera-symbol">⌗</span></div>
+    <div id="reader" class="reader-box"></div>
+    <div class="scanner-controls">
+      <button class="button button-secondary" type="button" id="start-scan">Start camera</button>
+      <button class="button button-quiet" type="button" id="stop-scan" disabled>Stop camera</button>
+    </div>
+    <p class="scanner-message" id="scanner-message" aria-live="polite">Camera scanning is available on localhost or a secure HTTPS connection.</p>
+  </section>
+
+  <div class="or-divider"><span>OR ENTER CODE MANUALLY</span></div>
+  <form action="/verify" method="POST" class="panel form-panel manual-form" id="verify-form">
+    <div class="field-group">
+      <label for="voucher-code">Voucher QR content or 64-character code</label>
+      <input id="voucher-code" name="code" type="text" autocomplete="off" spellcheck="false" placeholder="LANTERN-VOUCHER:..." value="<%= code || '' %>" required>
+    </div>
+    <button class="button button-primary button-full" type="submit">Verify voucher <span>→</span></button>
+  </form>
+
+  <% if (order) { %>
+    <section class="panel verification-result">
+      <% if (order.delivery_status === 'PENDING') { %>
+        <div class="result-banner result-valid"><span class="result-icon">✓</span><div><strong>Valid paid voucher</strong><small>Payment is recorded. This voucher has not been used.</small></div></div>
+      <% } else { %>
+        <div class="result-banner result-used"><span class="result-icon">!</span><div><strong>Already delivered</strong><small>This voucher was redeemed and cannot be used again.</small></div></div>
+      <% } %>
+      <div class="result-details">
+        <div><span>Voucher</span><strong>#<%= order.id %></strong></div>
+        <div><span>Lantern Owner</span><strong><%= order.owner_name %></strong></div>
+        <div><span>Email</span><strong><%= order.owner_email || '—' %></strong></div>
+        <div><span>Mobile</span><strong><%= order.owner_mobile %></strong></div>
+        <div><span>Payment</span><strong class="paid-text">Paid</strong></div>
+        <div><span>Delivery status</span><strong><%= order.delivery_status === 'PENDING' ? 'Not delivered' : 'Delivered' %></strong></div>
+        <% if (order.delivered_at) { %><div><span>Delivered at</span><strong><%= order.delivered_at %></strong></div><% } %>
+      </div>
+      <% if (order.delivery_status === 'PENDING') { %>
+        <form action="/orders/<%= order.id %>/deliver" method="POST" class="deliver-form" data-confirm-delivery>
+          <button class="button button-deliver button-full" type="submit">Mark lantern as delivered <span>✓</span></button>
+        </form>
+        <p class="form-footnote">Only mark delivered after handing the lantern to the customer.</p>
+      <% } %>
+    </section>
+  <% } %>
+</section>
+<script src="/vendor/html5-qrcode.min.js" defer></script>
+<script src="/js/verify.js" defer></script>
+<%- include('partials/footer') %>

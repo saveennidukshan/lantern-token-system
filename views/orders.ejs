@@ -1,0 +1,41 @@
+<%- include('partials/header', { title }) %>
+<section class="page-heading heading-row">
+  <div><p class="eyebrow">SAVED REGISTRATIONS</p><h1>Voucher records</h1><p class="muted">Search and review paid vouchers and delivery status.</p></div>
+  <a class="button button-primary" href="/register">＋ Issue a QR voucher</a>
+</section>
+<section class="panel">
+  <form action="/orders" method="GET" class="filter-bar">
+    <input type="search" name="q" value="<%= search %>" placeholder="Search name, email, mobile or ID" aria-label="Search voucher records">
+    <select name="status" aria-label="Filter by delivery status">
+      <option value="ALL" <%= filter === 'ALL' ? 'selected' : '' %>>All statuses</option>
+      <option value="PENDING" <%= filter === 'PENDING' ? 'selected' : '' %>>Awaiting collection</option>
+      <option value="DELIVERED" <%= filter === 'DELIVERED' ? 'selected' : '' %>>Delivered</option>
+    </select>
+    <button class="button button-secondary" type="submit">Search</button>
+    <a class="button button-quiet" href="/orders">Clear</a>
+  </form>
+  <% if (orders.length === 0) { %>
+    <div class="empty-state"><div class="empty-icon">⌕</div><strong>No matching records</strong><p>Try a different search or create a new voucher.</p></div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Voucher</th><th>Lantern Owner</th><th>Contact</th><th>Created</th><th>Delivery</th><th>WhatsApp</th><th>Action</th></tr></thead>
+        <tbody>
+          <% orders.forEach((order) => { %>
+            <tr>
+              <td><span class="order-id">#<%= order.id %></span></td>
+              <td><strong><%= order.owner_name %></strong></td>
+              <td><span><%= order.owner_email || '—' %></span><small class="table-subline"><%= order.owner_mobile %></small></td>
+              <td><%= order.created_at %></td>
+              <td><span class="status status-<%= order.delivery_status.toLowerCase() %>"><%= order.delivery_status === 'PENDING' ? 'Awaiting collection' : 'Delivered' %></span></td>
+              <td><span class="status <%= order.whatsapp_status === 'LINK_READY' ? 'status-wa-link-ready' : 'status-wa-not-requested' %>"><%= order.whatsapp_status === 'LINK_READY' ? 'Link ready' : 'Not available' %></span></td>
+              <td><a class="text-link" href="/orders/<%= order.id %>/voucher">QR / details</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% if (orders.length === 500) { %><p class="table-limit-note">Showing the latest 500 matching records.</p><% } %>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

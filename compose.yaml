@@ -1,0 +1,18 @@
+services:
+  lantern-desk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lantern-desk
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATA_DIR: /app/data
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./data:/app/data

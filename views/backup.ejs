@@ -1,0 +1,13 @@
+<%- include('partials/header', { title }) %>
+<section class="narrow-page">
+  <div class="page-heading"><p class="eyebrow">DATA PROTECTION</p><h1>Backup & data safety</h1><p class="muted">Your order records are stored in the SQLite database on the application's configured persistent data directory.</p></div>
+  <section class="panel backup-panel">
+    <div class="backup-stat"><span class="backup-icon">▤</span><div><strong><%= total %> saved vouchers</strong><small>Stored in <code><%= storageLabel %></code></small></div></div>
+    <h2>Download a backup</h2>
+    <p class="muted">Export all voucher records, including payment and delivery status, to a JSON backup file. Keep a copy on another drive or secure cloud storage.</p>
+    <div class="backup-actions"><a class="button button-primary button-full" href="/backup/database">↓ Download full SQLite backup</a><a class="button button-secondary button-full" href="/backup/export.json">↓ Download JSON records</a></div>
+    <div class="notice-box"><strong>Important</strong><p>Download the SQLite backup every business day and store a copy outside this App Service. On Azure, keep this app at one instance because SQLite is not intended for multiple scaled-out instances. Persistent storage protects against ordinary container restarts, but an external backup is still required for recovery from storage failure or accidental deletion. The database backup is created safely while the app is running. Do not delete or move <code>lantern.sqlite</code> while the app is running. Browser localStorage is only used to recover unfinished form entries; it is not the permanent order database.</p></div>
+  </section>
+  <a class="text-link" href="/">← Back to overview</a>
+</section>
+<%- include('partials/footer') %>

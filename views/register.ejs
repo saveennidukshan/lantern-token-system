@@ -1,0 +1,57 @@
+<%- include('partials/header', { title }) %>
+<section class="narrow-page">
+  <div class="page-heading">
+    <p class="eyebrow">PAID LANTERN SALE</p>
+    <h1>Issue a QR voucher</h1>
+    <p class="muted">Record the Lantern Owner's details. Every saved registration is marked paid, receives a unique QR voucher, and gets a prepared WhatsApp message link.</p>
+  </div>
+
+  <% if (!publicUrlConfigured) { %>
+    <div class="alert alert-error" role="alert">
+      <strong>WhatsApp voucher link is not ready</strong>
+      <p>Set <code>PUBLIC_BASE_URL</code> in your .env file to a public URL that the customer's phone can open (preferably HTTPS). Restart Lantern Desk before issuing vouchers.</p>
+    </div>
+  <% } %>
+
+  <% if (errors && errors.length) { %>
+    <div class="alert alert-error" role="alert">
+      <strong>Please check the following:</strong>
+      <ul><% errors.forEach((error) => { %><li><%= error %></li><% }) %></ul>
+    </div>
+  <% } %>
+
+  <form class="panel form-panel" action="/register" method="POST" id="register-form" data-draft-form>
+    <input type="hidden" name="submissionId" value="<%= submissionId %>" data-draft-field>
+    <div class="form-section-title"><span class="step-number">01</span><div><h2>Lantern Owner details</h2><p>Enter the person who will receive and present the voucher.</p></div></div>
+
+    <div class="field-group">
+      <label for="ownerName">Lantern Owner name</label>
+      <input id="ownerName" name="ownerName" type="text" placeholder="Enter full name" autocomplete="name" maxlength="100" required value="<%= values.ownerName || '' %>" data-draft-field>
+    </div>
+    <div class="field-group">
+      <label for="ownerEmail">Email address <span class="optional-label">Optional</span></label>
+      <input id="ownerEmail" name="ownerEmail" type="email" placeholder="name@example.com" autocomplete="email" maxlength="150" value="<%= values.ownerEmail || '' %>" data-draft-field>
+    </div>
+    <div class="field-group">
+      <label for="ownerMobile">Mobile / WhatsApp number</label>
+      <input id="ownerMobile" name="ownerMobile" type="tel" placeholder="07X XXX XXXX" autocomplete="tel" minlength="7" maxlength="20" required value="<%= values.ownerMobile || '' %>" data-draft-field>
+      <small class="field-hint">Each mobile number can be registered only once. Sri Lankan local numbers are converted using country code 94.</small>
+    </div>
+
+    <div class="registration-info">
+      <span class="registration-info-icon">✓</span>
+      <div>
+        <strong>Paid sale · WhatsApp link included</strong>
+        <p>Payment is recorded automatically. A WhatsApp chat link is prepared for every voucher using the mobile number above. Review the message and tap Send in WhatsApp.</p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a class="button button-quiet" href="/">Cancel</a>
+      <button class="button button-primary" type="submit" id="issue-button" <%= publicUrlConfigured ? '' : 'disabled' %>>Generate QR & prepare WhatsApp <span>→</span></button>
+    </div>
+    <p class="form-footnote"><span class="secure-dot"></span> Each mobile number is unique. Re-submitting the same form will not create a duplicate voucher.</p>
+  </form>
+</section>
+<script src="/js/register.js" defer></script>
+<%- include('partials/footer') %>

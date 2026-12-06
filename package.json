@@ -1,0 +1,23 @@
+{
+  "name": "lantern-desk",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Lantern QR voucher and one-time delivery manager with SQLite persistence for Azure App Service",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "html5-qrcode": "^2.3.8",
+    "qrcode": "^1.5.4",
+    "dotenv": "^16.6.1"
+  }
+}

@@ -1,0 +1,59 @@
+<%- include('partials/header', { title }) %>
+<section class="narrow-page">
+  <div class="success-heading">
+    <div class="success-check">✓</div>
+    <p class="eyebrow">VOUCHER CREATED</p>
+    <h1>QR voucher is ready</h1>
+    <p class="muted">Payment is recorded. Send the voucher link to the customer or download and print the QR code.</p>
+  </div>
+
+  <section class="panel whatsapp-panel" aria-live="polite">
+    <div class="whatsapp-panel-heading">
+      <span class="whatsapp-icon">WA</span>
+      <div><h2>Send using WhatsApp</h2><p class="muted">Opens WhatsApp with the recipient number and a prepared message containing the voucher URL.</p></div>
+    </div>
+    <% if (!whatsappUrl) { %>
+      <div class="whatsapp-result whatsapp-warning">
+        <strong>WhatsApp link unavailable</strong>
+        <span>This voucher does not have a valid WhatsApp number or public voucher URL. Check the registration and PUBLIC_BASE_URL configuration.</span>
+      </div>
+    <% } else { %>
+      <div class="whatsapp-result whatsapp-success">
+        <strong>WhatsApp message is ready</strong>
+        <span>Recipient: <%= order.whatsapp_phone %>. WhatsApp will open with the voucher URL already written in the message.</span>
+      </div>
+      <div class="whatsapp-actions">
+        <a class="button button-whatsapp button-full" href="<%= whatsappUrl %>" target="_blank" rel="noopener noreferrer">Open WhatsApp & send voucher <span>→</span></a>
+        <p class="form-footnote">WhatsApp does not allow a website to press Send automatically. Check the prepared message and tap Send in WhatsApp.</p>
+      </div>
+    <% } %>
+    <div class="voucher-url-box">
+      <label for="voucher-url">Customer voucher URL</label>
+      <div class="copy-url-row">
+        <input id="voucher-url" type="text" value="<%= voucherUrl %>" readonly>
+        <button class="button button-secondary" type="button" data-copy-voucher-url="<%= voucherUrl %>">Copy link</button>
+      </div>
+      <p class="form-footnote">The customer's phone must be able to access this URL. Configure PUBLIC_BASE_URL in .env with your public HTTPS address before sending real vouchers.</p>
+    </div>
+  </section>
+
+  <section class="panel voucher-panel">
+    <div class="voucher-topline"><span class="status status-pending">PAID · AWAITING COLLECTION</span><span class="order-id">Voucher #<%= order.id %></span></div>
+    <div class="qr-frame"><img src="<%= qrDataUrl %>" alt="QR code for lantern voucher <%= order.id %>"></div>
+    <div class="voucher-code-label">VOUCHER REFERENCE</div>
+    <div class="voucher-reference">LNT-<%= String(order.id).padStart(6, '0') %></div>
+    <div class="voucher-owner">
+      <div><span>Lantern Owner</span><strong><%= order.owner_name %></strong></div>
+      <div><span>Email</span><strong><%= order.owner_email || '—' %></strong></div>
+      <div><span>Mobile</span><strong><%= order.owner_mobile %></strong></div>
+    </div>
+    <div class="voucher-actions">
+      <a class="button button-primary button-full" href="/orders/<%= order.id %>/qr.png">↓ Download QR image</a>
+      <button class="button button-secondary button-full" type="button" data-print-voucher>Print voucher</button>
+    </div>
+    <p class="form-footnote">The QR opens a secure voucher page. The QR token does not contain the owner's personal details and can only be redeemed once.</p>
+  </section>
+  <div class="below-actions"><a class="text-link" href="/register">Issue another voucher</a><a class="text-link" href="/orders">View all records →</a></div>
+</section>
+<script src="/js/voucher.js" defer></script>
+<%- include('partials/footer') %>

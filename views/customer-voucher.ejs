@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251d">
+  <title><%= title %> · Lantern Desk</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="customer-voucher-shell">
+    <section class="panel customer-voucher-card">
+      <div class="customer-brand"><span class="brand-mark">L</span><div><strong>Lantern Desk</strong><small>Lantern collection voucher</small></div></div>
+      <% if (order.delivery_status === 'DELIVERED') { %>
+        <div class="customer-status customer-status-used">Voucher already redeemed</div>
+        <h1>This lantern has already been collected</h1>
+        <p class="muted">This voucher was marked as delivered. It cannot be used again.</p>
+        <div class="voucher-reference"><%= reference %></div>
+      <% } else { %>
+        <div class="customer-status customer-status-pending">Paid · Ready for collection</div>
+        <h1>Your lantern voucher</h1>
+        <p class="muted">Show this QR code to the staff at the lantern collection desk. Keep this page available until your lantern is handed over.</p>
+        <div class="customer-qr-frame"><img src="<%= qrDataUrl %>" alt="Lantern collection QR code"></div>
+        <div class="voucher-code-label">VOUCHER REFERENCE</div>
+        <div class="voucher-reference"><%= reference %></div>
+        <p class="customer-voucher-note">This voucher can be redeemed once. Do not share this link with anyone else.</p>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251d">
+  <title><%= title %> · Lantern Desk</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark">L</span>
+        <div><strong>Lantern Desk</strong><small>Private administration</small></div>
+      </div>
+      <p class="eyebrow">STAFF ACCESS</p>
+      <h1>Welcome back</h1>
+      <p class="muted login-intro">Sign in to manage lantern vouchers, verify collections and protect your sales records.</p>
+
+      <% if (error) { %>
+        <div class="alert alert-error login-alert" role="alert"><%= error %></div>
+      <% } %>
+
+      <form action="/login" method="POST" class="login-form" autocomplete="on">
+        <input type="hidden" name="next" value="<%= next || '/' %>">
+        <div class="field-group">
+          <label for="username">Admin username</label>
+          <input id="username" name="username" type="text" autocomplete="username" maxlength="100" value="<%= username || '' %>" required autofocus>
+        </div>
+        <div class="field-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="button button-primary button-full login-submit" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p class="login-security-note"><span class="secure-dot"></span> Admin pages are protected. Customer voucher links remain accessible to their recipients.</p>
+    </section>
+    <footer class="login-footer">Lantern Desk · Local-first voucher management</footer>
+  </main>
+</body>
+</html>
